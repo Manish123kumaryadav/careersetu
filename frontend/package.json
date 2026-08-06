@@ -1,0 +1,41 @@
+{
+  "name": "careersetu-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext js,jsx",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.24.1",
+    "@reduxjs/toolkit": "^2.2.6",
+    "react-redux": "^9.1.2",
+    "axios": "^1.7.2",
+    "react-hook-form": "^7.52.1",
+    "@hookform/resolvers": "^3.9.0",
+    "yup": "^1.4.0",
+    "react-icons": "^5.2.1",
+    "recharts": "^2.12.7",
+    "socket.io-client": "^4.7.5",
+    "react-hot-toast": "^2.4.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.3.4",
+    "tailwindcss": "^3.4.6",
+    "postcss": "^8.4.39",
+    "autoprefixer": "^10.4.19",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.4",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "vitest": "^2.0.3",
+    "@testing-library/react": "^16.0.0",
+    "jsdom": "^24.1.1"
+  }
+}

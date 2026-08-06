@@ -1,0 +1,17 @@
+const router = require('express').Router();
+const c = require('../controllers/platform.controller');
+const { protect, authorize } = require('../middleware/auth.middleware');
+router.use(protect);
+router.get('/profile/me', c.myProfile); router.patch('/profile/me', c.updateProfile);
+router.route('/profile/education').get(c.listProfileItems(require('../models').Education)).post(c.createProfileItem(require('../models').Education));
+router.delete('/profile/education/:id', c.deleteProfileItem(require('../models').Education));
+router.route('/profile/experience').get(c.listProfileItems(require('../models').Experience)).post(c.createProfileItem(require('../models').Experience));
+router.delete('/profile/experience/:id', c.deleteProfileItem(require('../models').Experience));
+router.get('/skills', c.skills); router.post('/profile/skills', c.addSkill); router.delete('/profile/skills/:skillId', c.removeSkill);
+router.get('/companies', c.listCompanies); router.get('/companies/:id', c.company); router.post('/companies', authorize('recruiter', 'admin'), c.createCompany); router.patch('/companies/:id', authorize('recruiter', 'admin'), c.updateCompany);
+router.get('/jobs', c.listJobs); router.get('/jobs/:id', c.job); router.post('/jobs', authorize('recruiter', 'admin'), c.createJob); router.patch('/jobs/:id', authorize('recruiter', 'admin'), c.updateJob); router.post('/jobs/:id/apply', authorize('candidate'), c.apply); router.post('/jobs/:id/save', authorize('candidate'), c.saveJob); router.get('/applications', c.applications); router.patch('/applications/:id', c.updateApplication);
+router.get('/feed', c.feed); router.post('/posts', c.createPost); router.post('/posts/:id/like', c.toggleLike); router.post('/posts/:id/comments', c.comment);
+router.get('/connections', c.connections); router.post('/connections/:userId', c.requestConnection); router.patch('/connections/:id', c.respondConnection); router.get('/notifications', c.notifications);
+router.get('/conversations', c.conversations); router.get('/conversations/:id/messages', c.messages); router.post('/conversations/:id/messages', c.sendMessage);
+router.get('/dashboard', c.dashboard);
+module.exports = router;
